@@ -291,9 +291,8 @@ const UnifiedRegistration = () => {
             <div className="auth-subtitle">Empowering Agricultural Excellence</div>
           </div>
 
-          <div className="auth-field" style={{ marginTop: 6 }}>
+          <div className="auth-field" style={{ marginTop: 6, textAlign: 'center' }}>
             <h2 style={{ margin: 0 }}>User Registration</h2>
-            <p style={{ color: '#6b7280', margin: '6px 0 0' }}>Select your role and enter your details</p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="auth-form">

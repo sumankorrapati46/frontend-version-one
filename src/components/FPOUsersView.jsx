@@ -621,6 +621,17 @@ const FPOUsersView = ({ fpo, onClose, onToast, userRole = 'EMPLOYEE' }) => {
                   value={formData.role}
                   onChange={(e) => updateField('role', e.target.value)}
                   className={`form-select ${formErrors.role ? 'error' : ''}`}
+                  style={{
+                    appearance: 'none',
+                    WebkitAppearance: 'none',
+                    MozAppearance: 'none',
+                    paddingRight: '45px',
+                    backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'20\' height=\'20\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23333\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpolyline points=\'6 9 12 15 18 9\'%3E%3C/polyline%3E%3C/svg%3E")',
+                    backgroundRepeat: 'no-repeat',
+                    backgroundPosition: 'right 14px center',
+                    backgroundSize: '18px',
+                    cursor: 'pointer'
+                  }}
                 >
                   <option value="">Select User Type</option>
                   {USER_TYPES.map(type => (

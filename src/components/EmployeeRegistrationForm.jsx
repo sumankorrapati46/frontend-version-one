@@ -125,10 +125,11 @@ const EmployeeRegistrationForm = ({ isInDashboard = false, editData = null, onCl
 
   // Helper functions for education dropdown
   const getFilteredEducationTypes = () => {
-    const educationTypes = getEducationTypesForUser('employee');
-    if (!educationSearchTerm) return educationTypes;
-    return educationTypes.filter(edu => 
-      edu.toLowerCase().includes(educationSearchTerm.toLowerCase())
+    // Use the already computed educationTypes (with safe fallback) and correct user type key
+    const types = educationTypes || [];
+    if (!educationSearchTerm) return types;
+    return types.filter(edu => 
+      String(edu).toLowerCase().includes(educationSearchTerm.toLowerCase())
     );
   };
 

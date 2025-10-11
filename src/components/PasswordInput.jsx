@@ -10,7 +10,8 @@ const PasswordInput = ({
   disabled = false,
   maxLength = 50,
   id = "",
-  required = false
+  required = false,
+  name = undefined
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -22,6 +23,7 @@ const PasswordInput = ({
     <div className={`password-input-wrapper ${className}`}>
       <input
         id={id}
+        name={name}
         type={showPassword ? "text" : "password"}
         value={value}
         onChange={onChange}

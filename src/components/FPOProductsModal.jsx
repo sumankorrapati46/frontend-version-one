@@ -182,14 +182,46 @@ const FPOProductsModal = ({ isOpen, onClose, fpoId }) => {
                 <div className="form-grid">
                   <div className="form-group">
                     <label>Input Shop *</label>
-                    <select value={formData.inputShop} onChange={(e)=>setFormData({ ...formData, inputShop: e.target.value })} required className={!formData.inputShop ? 'required-field' : ''}>
+                    <select 
+                      value={formData.inputShop} 
+                      onChange={(e)=>setFormData({ ...formData, inputShop: e.target.value })} 
+                      required 
+                      className={!formData.inputShop ? 'required-field' : ''}
+                      style={{
+                        appearance: 'none',
+                        WebkitAppearance: 'none',
+                        MozAppearance: 'none',
+                        paddingRight: '45px',
+                        backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'20\' height=\'20\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23333\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpolyline points=\'6 9 12 15 18 9\'%3E%3C/polyline%3E%3C/svg%3E")',
+                        backgroundRepeat: 'no-repeat',
+                        backgroundPosition: 'right 14px center',
+                        backgroundSize: '18px',
+                        cursor: 'pointer'
+                      }}
+                    >
                       <option value="">Select Input Shop</option>
                       {shops.map(s => (<option key={s.id} value={s.shopName || s.name || s.id}>{s.shopName || s.name || s.id}</option>))}
                     </select>
                   </div>
                   <div className="form-group">
                     <label>Category *</label>
-                    <select value={formData.categoryId} onChange={(e)=>setFormData({ ...formData, categoryId: e.target.value })} required className={!formData.categoryId ? 'required-field' : ''}>
+                    <select 
+                      value={formData.categoryId} 
+                      onChange={(e)=>setFormData({ ...formData, categoryId: e.target.value })} 
+                      required 
+                      className={!formData.categoryId ? 'required-field' : ''}
+                      style={{
+                        appearance: 'none',
+                        WebkitAppearance: 'none',
+                        MozAppearance: 'none',
+                        paddingRight: '45px',
+                        backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'20\' height=\'20\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23333\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpolyline points=\'6 9 12 15 18 9\'%3E%3C/polyline%3E%3C/svg%3E")',
+                        backgroundRepeat: 'no-repeat',
+                        backgroundPosition: 'right 14px center',
+                        backgroundSize: '18px',
+                        cursor: 'pointer'
+                      }}
+                    >
                       <option value="">Select Category</option>
                       {categories.map(c => (<option key={c.id} value={c.id}>{c.categoryName || c.name}</option>))}
                     </select>

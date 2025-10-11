@@ -46,7 +46,7 @@ const FPOUsersModal = ({ isOpen, onClose, fpoId }) => {
   if (!isOpen) return null;
   return (
     <div className="modal-overlay">
-      <div className="modal-content">
+      <div className="modal-content fpo-users-modal">
         <div className="modal-header">
           <h2>FPO's Users List</h2>
           <button className="close-btn" onClick={onClose}>×</button>
@@ -148,7 +148,23 @@ const FPOUsersModal = ({ isOpen, onClose, fpoId }) => {
                   <div className="form-group"><label>First Name *</label><input value={formData.firstName} onChange={(e)=>setFormData({...formData,firstName:e.target.value})} required /></div>
                   <div className="form-group"><label>Last Name *</label><input value={formData.lastName} onChange={(e)=>setFormData({...formData,lastName:e.target.value})} required /></div>
                   <div className="form-group"><label>User Type *</label>
-                    <select value={formData.role} onChange={(e)=>setFormData({...formData,role:e.target.value})} required className={!formData.role?'required-field':''}>
+                    <select 
+                      value={formData.role} 
+                      onChange={(e)=>setFormData({...formData,role:e.target.value})} 
+                      required 
+                      className={!formData.role?'required-field':''}
+                      style={{
+                        appearance: 'none',
+                        WebkitAppearance: 'none',
+                        MozAppearance: 'none',
+                        padding: '12px 50px 12px 16px',
+                        backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'20\' height=\'20\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23333\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpolyline points=\'6 9 12 15 18 9\'%3E%3C/polyline%3E%3C/svg%3E")',
+                        backgroundRepeat: 'no-repeat',
+                        backgroundPosition: 'right 14px center',
+                        backgroundSize: '18px',
+                        cursor: 'pointer'
+                      }}
+                    >
                       <option value="">Select</option>
                       {USER_TYPES.map(t=> (<option key={t} value={t}>{t}</option>))}
                     </select>

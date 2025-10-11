@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import '../styles/ViewFarmerDetails.css';
 import { getFarmerDisplayId as getFarmerDisplayIdUtil, getConfiguredFarmerPrefix as getConfiguredFarmerPrefixUtil } from '../utils/farmerIdUtils';
+import { getEffectiveApiOrigin } from '../utils/environmentUtils';
 
 const ViewFarmer = ({ farmerData, onBack, onSave, farmerUniqueIds, codeFormats }) => {
 	const [isEditMode, setIsEditMode] = useState(false);
@@ -259,19 +260,9 @@ const ViewFarmer = ({ farmerData, onBack, onSave, farmerUniqueIds, codeFormats }
 					</div>
 					<div className="middle-section-right">
 						<div className="farmer-id-card">
-							<div className="farmer-id-photo">
-								{farmerData?.photoFileName || farmerData?.photo ? (
-									<img 
-										src={farmerData.photoFileName || farmerData.photo} 
-										alt="Farmer" 
-										className="farmer-id-photo-img"
-									/>
-								) : (
-									<div className="farmer-id-photo-placeholder">
-										<i className="fas fa-user"></i>
-									</div>
-								)}
-							</div>
+						<div className="farmer-id-photo">
+							<FarmerPhoto raw={farmerData?.photoFileName || farmerData?.photo} />
+						</div>
 							<div className="farmer-id-info">
 								<div className="farmer-id-number">
 									ID: {(() => {
@@ -576,5 +567,34 @@ const ViewFarmer = ({ farmerData, onBack, onSave, farmerUniqueIds, codeFormats }
 		</div>
 	);
 };
+
+	// Local component to render farmer photo with URL fallbacks
+	const FarmerPhoto = ({ raw }) => {
+		const [idx, setIdx] = useState(0);
+		const apiOrigin = getEffectiveApiOrigin(process.env.REACT_APP_API_ORIGIN || 'http://localhost:8080');
+		const candidates = useMemo(() => {
+			if (!raw) return [];
+			const filename = String(raw).split('/').pop();
+			// Backend canonical path: /uploads/photos/{filename}
+			return [`${apiOrigin}/uploads/photos/${filename}?t=${Date.now()}`];
+		}, [apiOrigin, raw]);
+
+		if (!raw || candidates.length === 0 || idx >= candidates.length) {
+			return (
+				<div className="farmer-id-photo-placeholder">
+					<i className="fas fa-user"></i>
+				</div>
+			);
+		}
+
+		return (
+			<img
+				src={candidates[idx]}
+				alt="Farmer"
+				className="farmer-id-photo-img"
+				onError={() => setIdx(i => i + 1)}
+			/>
+		);
+	};
 
 export default ViewFarmer;
